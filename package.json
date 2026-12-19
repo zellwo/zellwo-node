@@ -1,11 +1,10 @@
 {
   "name": "@zellwo/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Typed Node.js client for the Zellwo Basic API",
   "repository": { "type": "git", "url": "git+https://github.com/zellwo/zellwo-node.git" },
   "publishConfig": { "access": "public" },
-  "description": "Zellwo Basic API SDK for Node.js",
   "type": "module",
   "engines": { "node": ">=22" },
   "exports": {

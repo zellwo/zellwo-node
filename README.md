@@ -11,7 +11,7 @@
 
 <p align="center">Sync contacts, log events and manage conversations with the Zellwo Basic API.</p>
 <p align="center">
-  <a href="https://github.com/zellwo/zellwo-node/releases/tag/v0.1.0">v0.1.0</a> · Node.js 22+ · <a href="LICENSE">MIT</a>
+  <a href="https://github.com/zellwo/zellwo-node/releases/tag/v0.1.1">v0.1.1</a> · Node.js 22+ · <a href="LICENSE">MIT</a>
 </p>
 <p align="center">
   <a href="https://www.zellwo.com/docs/sdk/">SDK guide</a> ·
@@ -62,7 +62,7 @@ const contact = await client.contacts.upsert({
 
 ## Features
 
-All 18 Basic API operations are available in v0.1.0. Use the [JavaScript widget](https://www.zellwo.com/docs/js/) for browser chat and tracking.
+All 18 Basic API operations are available in v0.1.1. Use the [JavaScript widget](https://www.zellwo.com/docs/js/) for browser chat and tracking.
 
 | Basic API methods |
 | --- |

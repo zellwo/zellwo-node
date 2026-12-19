@@ -59,7 +59,7 @@ interface RequestInput {
 export type Request = <Result>(path: string, method: string, input: RequestInput) => Promise<Result>;
 
 const retryStatuses = new Set([429, 500, 502, 503, 504]);
-const userAgent = "zellwo-node/0.1.0";
+const userAgent = "zellwo-node/0.1.1";
 
 function workspaceOrigin(workspace: string): string {
   if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(workspace)) {
