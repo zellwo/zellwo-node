@@ -24,10 +24,10 @@
 
 This ESM package targets Node.js 22+ and covers the 18 operations in the Zellwo Basic API v1.1.1. It ships TypeScript declarations and uses Node's built-in fetch.
 
-Install the release in your application.
+Install [`@zellwo/sdk`](https://www.npmjs.com/package/@zellwo/sdk) from npm in your application.
 
 ```sh
-npm install https://github.com/zellwo/zellwo-node/releases/download/v0.1.0/zellwo-sdk-0.1.0.tgz
+npm install @zellwo/sdk
 ```
 
 To build from source run `npm ci`, `npm run build` and `npm test`.
