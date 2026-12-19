@@ -1,4 +1,26 @@
-# Zellwo SDK for Node.js
+<p align="center">
+  <a href="https://www.zellwo.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/zellwo-dark.svg">
+      <img src=".github/zellwo.svg" width="133" alt="Zellwo">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">TypeScript SDK for Node.js</h1>
+
+<p align="center">Sync contacts, log events and manage conversations with the Zellwo Basic API.</p>
+<p align="center">
+  <a href="https://github.com/zellwo/zellwo-node/releases/tag/v0.1.0">v0.1.0</a> · Node.js 22+ · <a href="LICENSE">MIT</a>
+</p>
+<p align="center">
+  <a href="https://www.zellwo.com/docs/sdk/">SDK guide</a> ·
+  <a href="https://www.zellwo.com/docs/api/">API reference</a> ·
+  <a href="examples/">Examples</a> ·
+  <a href="https://github.com/zellwo/zellwo-node/releases">Changelog</a>
+</p>
+
+## Installation
 
 This ESM package targets Node.js 22+ and covers the 18 operations in the Zellwo Basic API v1.1.1. It ships TypeScript declarations and uses Node's built-in fetch.
 
@@ -9,6 +31,10 @@ npm install https://github.com/zellwo/zellwo-node/releases/download/v0.1.0/zellw
 ```
 
 To build from source run `npm ci`, `npm run build` and `npm test`.
+
+## Quickstart
+
+Replace `acme` with your workspace and set `ZELLWO_TOKEN` on your server. This example creates or updates a contact.
 
 ```ts
 import { Zellwo } from "@zellwo/sdk";
@@ -23,18 +49,24 @@ const contact = await client.contacts.upsert({
 });
 ```
 
-Use a workspace slug or an HTTPS origin such as `https://acme.zellwo.com`. Keep the token on the server and create a new client when you rotate it. Events require workspace event ingestion to be configured with an active widget key. Pass verification flags explicitly for unproven contact identifiers.
+## Features
 
-## Operations
+All 18 Basic API operations are available in v0.1.0. Use the [JavaScript widget](https://www.zellwo.com/docs/js/) for browser chat and tracking.
 
-| Resource | Methods |
+| What you can do | Methods |
 | --- | --- |
-| `contacts` | `get(query)`, `upsert(body)`, `delete(query)`, `addToList(listId, body)`, `removeFromList(listId, query)` |
-| `companies` | `get(query)`, `upsert(body)` |
-| `products` | `get(query)`, `upsert(body)`, `delete(query)` |
-| `conversations` | `list(query)`, `get(conversationId)`, `record(body)`, `reply(conversationId, body)`, `setStatus(conversationId, body)` |
-| `messages` | `send(body)` |
-| `events` | `log(body)`, `logBatch(events)` |
+| Find, create, update or delete a contact. | `contacts.get`<br>`contacts.upsert`<br>`contacts.delete` |
+| Add a contact to a list or remove them. | `contacts.addToList`<br>`contacts.removeFromList` |
+| Look up a company or sync its details. | `companies.get`<br>`companies.upsert` |
+| Read, sync or remove catalogue items. | `products.get`<br>`products.upsert`<br>`products.delete` |
+| List conversations, read a thread or record a new conversation. | `conversations.list`<br>`conversations.get`<br>`conversations.record` |
+| Reply to a thread or change its status. | `conversations.reply`<br>`conversations.setStatus` |
+| Send an email or SMS. | `messages.send` |
+| Log one event or a batch of up to 100. | `events.log`<br>`events.logBatch` |
+
+## Working with the client
+
+Use a workspace slug or an HTTPS origin such as `https://acme.zellwo.com`. Keep the token on the server and create a new client when you rotate it. Events require workspace event ingestion to be configured with an active widget key. Pass verification flags explicitly for unproven contact identifiers.
 
 Each method accepts an optional final `{ signal }` argument. Pass `undefined` for an omitted optional query before the request options. A conversation page includes `items` and `count`. Pass `limit` and `offset` explicitly, advance the offset by the received item count and stop on an empty page.
 
@@ -46,4 +78,6 @@ GET retries up to twice for transport interruptions, 429, 500, 502, 503 and 504.
 
 The mock examples use no live credentials or network. Run `node examples/quickstart.mjs` after building. Run `node --experimental-strip-types examples/workflows.mts` on Node 22 to try company and product sync, a keyed send, an internal note, pagination, and 409 and 422 handling.
 
-See the [Basic API reference](https://www.zellwo.com/docs/api/) for authentication and field definitions. This SDK is available under the [MIT license](LICENSE).
+## License
+
+[MIT](LICENSE) © Zellwo.
