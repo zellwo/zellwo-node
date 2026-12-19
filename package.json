@@ -1,0 +1,21 @@
+{
+  "name": "@zellwo/sdk",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Typed Node.js client for the Zellwo Basic API",
+  "repository": { "type": "git", "url": "git+https://github.com/zellwo/zellwo-node.git" },
+  "publishConfig": { "access": "public" },
+  "description": "Zellwo Basic API SDK for Node.js",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist", "examples", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}
