@@ -1,0 +1,25 @@
+{
+  "name": "zellwo",
+  "version": "0.1.0",
+  "description": "Zellwo SDK. Install @zellwo/sdk.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": ["index.js", "index.d.ts"],
+  "dependencies": {
+    "@zellwo/sdk": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "homepage": "https://www.zellwo.com/docs/sdk/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zellwo/zellwo-node.git"
+  }
+}
