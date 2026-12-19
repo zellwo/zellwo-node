@@ -48,7 +48,7 @@ export class ZellwoResponseError extends Error {
 }
 
 interface RequestInput {
-  path?: Record<string, string>;
+  path?: Record<string, string | number>;
   query?: Record<string, string | number | boolean | null | undefined>;
   body?: unknown;
   options?: RequestOptions;
@@ -59,7 +59,7 @@ interface RequestInput {
 export type Request = <Result>(path: string, method: string, input: RequestInput) => Promise<Result>;
 
 const retryStatuses = new Set([429, 500, 502, 503, 504]);
-const userAgent = "zellwo-node/0.1.1";
+const userAgent = "zellwo-node/0.2.0";
 
 function workspaceOrigin(workspace: string): string {
   if (/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(workspace)) {
@@ -76,6 +76,11 @@ function workspaceOrigin(workspace: string): string {
 }
 
 function makeUrl(origin: string, path: string, input: RequestInput): URL {
+  const target = input.path?.conversation_id ?? (isObject(input.body) ? input.body.conversation_id : undefined);
+  if ((path === "/api/v1/messages" || path.startsWith("/api/v1/conversations")) &&
+      typeof target === "number" && (!Number.isSafeInteger(target) || target <= 0)) {
+    throw new RangeError("Use a positive safe integer or pass the conversation ID as a string");
+  }
   const resolved = path.replace(/\{([^}]+)\}/g, (_, field: string) => {
     const value = input.path?.[field];
     if (!value || value === "." || value === "..") {

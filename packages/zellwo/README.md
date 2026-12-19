@@ -6,4 +6,4 @@ The official Zellwo SDK for Node.js is published as [`@zellwo/sdk`](https://www.
 npm install @zellwo/sdk
 ```
 
-This package only re-exports `@zellwo/sdk`, so `import { Zellwo } from "zellwo"` works too. Docs: https://www.zellwo.com/docs/sdk/
+This package only re-exports `@zellwo/sdk`, so `import { Zellwo } from "zellwo"` works too. Both imports use the same [Basic API client](https://www.zellwo.com/docs/sdk/) and workspace rules.

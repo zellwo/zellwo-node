@@ -1,6 +1,6 @@
 {
   "name": "@zellwo/sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "Typed Node.js client for the Zellwo Basic API",
   "repository": { "type": "git", "url": "git+https://github.com/zellwo/zellwo-node.git" },

@@ -1,6 +1,6 @@
 {
   "name": "zellwo",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Zellwo SDK. Install @zellwo/sdk.",
   "license": "MIT",
   "type": "module",
@@ -12,7 +12,7 @@
   },
   "files": ["index.js", "index.d.ts"],
   "dependencies": {
-    "@zellwo/sdk": "^0.1.1"
+    "@zellwo/sdk": "^0.2.0"
   },
   "engines": {
     "node": ">=22"

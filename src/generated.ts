@@ -2,48 +2,139 @@
 
 import type { Request, RequestOptions } from "./transport.js";
 
+export type ArticleIn = { "category"?: string; "content"?: string; "external_id": string; "language"?: string; "published"?: boolean; "title"?: string; };
+export type ArticleOut = { "available_languages": Array<string>; "category": string; "content": string; "external_id": string; "language": string; "published": boolean; "slug": string; "title": string; [key: string]: unknown; };
+export type ArticleSearchOut = { "content": string; "external_id": string; "language": string; "slug": string; "title": string; [key: string]: unknown; };
 export type AttachmentIn = { "base64": string; "content_type"?: string; "name": string; };
-export type CompanyIn = { "address"?: string; "company_code"?: string; "country"?: string; "email"?: string; "external_id": string; "industry"?: string; "name": string; "phone"?: string; "tags"?: Array<string> | null; "vat_code"?: string; "website"?: string; };
-export type CompanyOut = { "address": string; "company_code": string; "country": string; "created_at": string; "domain": string; "email": string; "external_id": string | null; "id": string; "industry": string; "name": string; "phone": string; "properties": { [key: string]: unknown; }; "tags": Array<string>; "vat_code": string; "website": string; [key: string]: unknown; };
+export type AudienceIn = { "name": string; "rename_to"?: string | null; };
+export type AudienceOut = { "id": string; "name": string; "type": string; [key: string]: unknown; };
+export type CampaignDetailOut = { "audience": string | null; "body": string | null; "converted": number; "id": string; "name": string; "replied": number; "send_at": string | null; "sent": number; "status": string; "subject": string | null; [key: string]: unknown; };
+export type CampaignOut = { "converted": number; "id": string; "name": string; "replied": number; "sent": number; "status": string; [key: string]: unknown; };
+export type CompanyIn = { "address"?: string; "company_code"?: string; "country"?: string; "email"?: string; "external_id": string; "industry"?: string; "name": string; "phone"?: string; "properties"?: { [key: string]: unknown; } | null; "tags"?: Array<string> | null; "vat_code"?: string; "website"?: string; };
+export type CompanyOut = { "address": string; "company_code": string; "contacts"?: Array<ContactSearchOut> | null; "country": string; "created_at": string; "domain": string; "email": string; "external_id": string | null; "id": string; "industry": string; "name": string; "phone": string; "properties": { [key: string]: unknown; }; "tags": Array<string>; "timeline"?: Array<ProfileTimelineOut> | null; "vat_code": string; "website": string; [key: string]: unknown; };
+export type CompanySearchOut = { "domain": string; "external_id": string | null; "id": string; "name": string; "website": string; [key: string]: unknown; };
 export type ContactAddedOut = { "added": boolean; "member_count": number; [key: string]: unknown; };
+export type ContactCompanyIn = { "external_id": string; "name"?: string; "website"?: string; };
 export type ContactCompanyOut = { "external_id": string | null; "name": string; [key: string]: unknown; };
 export type ContactIdentifiers = { "email"?: string | null; "external_id"?: string | null; "phone"?: string | null; };
-export type ContactIn = { "company_external_id"?: string | null; "company_name"?: string; "email"?: string | null; "email_verified"?: boolean; "external_id"?: string | null; "first_name"?: string; "last_name"?: string; "marketing_opt_out"?: boolean | null; "phone"?: string | null; "phone_verified"?: boolean; "properties"?: { [key: string]: unknown; } | null; };
-export type ContactOut = { "blocked": boolean; "company": ContactCompanyOut | null; "conversation_count": number; "created_at": string; "crm_stage": string | null; "crm_status": string | null; "email": string | null; "email_verified": boolean; "event_count": number; "external_id": string | null; "first_name": string | null; "id": string; "initial_properties": { [key: string]: unknown; }; "is_business": boolean | null; "is_online": boolean; "last_name": string | null; "marketing_opt_out": boolean; "marketing_opt_out_at": string | null; "phone": string | null; "phone_verified": boolean; "profile": string; "properties": { [key: string]: unknown; }; [key: string]: unknown; };
+export type ContactIn = { "add_to_lists"?: Array<string> | null; "company"?: ContactCompanyIn | null; "company_external_id"?: string | null; "company_name"?: string; "crm_status"?: string | null; "email"?: string | null; "email_verified"?: boolean; "external_id"?: string | null; "first_name"?: string; "last_name"?: string; "marketing_opt_out"?: boolean | null; "phone"?: string | null; "phone_verified"?: boolean; "properties"?: { [key: string]: unknown; } | null; "remove_from_lists"?: Array<string> | null; };
+export type ContactOut = { "blocked": boolean; "company": ContactCompanyOut | null; "conversation_count": number; "conversations"?: Array<ConversationOut> | null; "created_at": string; "crm_stage": string | null; "crm_status": string | null; "email": string | null; "email_verified": boolean; "event_count": number; "external_id": string | null; "first_name": string | null; "id": string; "initial_properties": { [key: string]: unknown; }; "is_business": boolean | null; "is_online": boolean; "last_name": string | null; "marketing_opt_out": boolean; "marketing_opt_out_at": string | null; "orders"?: Array<EventOut> | null; "phone": string | null; "phone_verified": boolean; "profile": string; "properties": { [key: string]: unknown; }; "timeline"?: Array<ProfileTimelineOut> | null; [key: string]: unknown; };
 export type ContactRef = { "email"?: string | null; "email_verified"?: boolean; "external_id"?: string | null; "first_name"?: string; "last_name"?: string; "phone"?: string | null; "phone_verified"?: boolean; };
 export type ContactRemovedOut = { "member_count": number; "removed": boolean; [key: string]: unknown; };
+export type ContactSearchOut = { "email": string | null; "external_id": string | null; "first_name": string | null; "id": string; "last_name": string | null; "phone": string | null; [key: string]: unknown; };
 export type ContactSummary = { "email": string | null; "external_id": string | null; "name": string; "phone": string | null; [key: string]: unknown; };
-export type ConversationDetailOut = { "category": string | null; "contact": ContactSummary | null; "created_at": string; "external_reference": string; "id": string; "messages": Array<MessageOut>; "number": number; "solved_at": string | null; "status": string | null; "subject": string | null; "updated_at": string; [key: string]: unknown; };
-export type ConversationOut = { "category": string | null; "contact": ContactSummary | null; "created_at": string; "external_reference": string; "id": string; "number": number; "solved_at": string | null; "status": string | null; "subject": string | null; "updated_at": string; [key: string]: unknown; };
+export type ConversationDetailOut = { "assignee"?: string | null; "category": string | null; "contact": ContactSummary | null; "created_at": string; "external_reference": string; "id": string; "messages": Array<MessageOut>; "number": number; "priority"?: number | null; "solved_at": string | null; "status": string | null; "subject": string | null; "updated_at": string; [key: string]: unknown; };
+export type ConversationOut = { "assignee"?: string | null; "category": string | null; "contact": ContactSummary | null; "created_at": string; "external_reference": string; "id": string; "number": number; "priority"?: number | null; "solved_at": string | null; "status": string | null; "subject": string | null; "updated_at": string; [key: string]: unknown; };
 export type ConversationReplyIn = { "attachments"?: Array<AttachmentIn>; "channel"?: "email" | "sms" | null; "content": string; "internal"?: boolean; };
 export type ConversationReplyOut = { "channel": string | null; "message": MessageOut; "reason": string | null; "sent": boolean; "status": string | null; [key: string]: unknown; };
 export type ConversationStatusIn = { "status": "New" | "Open" | "Pending" | "On-Hold" | "Solved" | "Closed" | "Spam"; };
+export type ConversationUpdateIn = { "assignee"?: string | null; "conversation_id": string | number; "priority"?: number | null; "status"?: "New" | "Open" | "Pending" | "On-Hold" | "Solved" | "Closed" | "Spam" | null; };
 export type ErrorOut = { "detail": string; "field"?: string | null; [key: string]: unknown; };
+export type EventOut = { "created_at": string; "event_type": string; "id": string; "properties": { [key: string]: unknown; }; [key: string]: unknown; };
 export type IngestEvent = { "accept_language"?: string | null; "attribution"?: { [key: string]: unknown; } | null; "company_address"?: string | null; "company_country"?: string | null; "company_external_id"?: string | null; "company_name"?: string | null; "company_vat_code"?: string | null; "company_website"?: string | null; "email"?: string | null; "email_verified"?: boolean; "event": string; "external_id"?: string | null; "first_name"?: string | null; "ip"?: string | null; "is_business"?: boolean | null; "last_name"?: string | null; "note"?: string; "phone"?: string | null; "phone_verified"?: boolean; "properties"?: { [key: string]: unknown; }; "referrer"?: string; "session_id"?: string | null; "source"?: "bot" | "system" | null; "timestamp"?: number | null; "title"?: string; "url"?: string; "user_agent"?: string | null; [key: string]: unknown; };
 export type Input = { "limit"?: number; "offset"?: number; };
 export type ListContactIn = { "contact": ContactRef; };
-export type MessageIn = { "attachments"?: Array<AttachmentIn>; "body": string; "channel"?: "email" | "sms" | null; "contact": ContactRef; "department_id"?: number | null; "external_reference"?: string; "idempotency_key"?: string | null; "match"?: "open" | "new"; "subject"?: string; };
+export type MessageIn = { "attachments"?: Array<AttachmentIn>; "body": string; "channel"?: "email" | "sms" | null; "contact"?: ContactRef | null; "conversation_id"?: string | null | number; "department_id"?: number | null; "external_reference"?: string; "idempotency_key"?: string | null; "internal"?: boolean; "match"?: "open" | "new"; "subject"?: string; };
 export type MessageOut = { "author": string; "author_type": string; "channel": string; "content": string; "created_at": string; "id": string; "internal": boolean; [key: string]: unknown; };
-export type MessageSentOut = { "channel": string; "conversation_id": string; "created": boolean; "message_id": string; "reason": string | null; "sent": boolean; [key: string]: unknown; };
+export type MessageSentOut = { "channel": string; "conversation_id": string; "created": boolean; "message_id": string; "number"?: number | null; "reason": string | null; "sent": boolean; [key: string]: unknown; };
+export type NewsletterIn = { "audience"?: string; "body"?: string; "name": string; "paused"?: boolean; "subject"?: string; };
+export type NewsletterSendIn = { "audience"?: string; "body"?: string; "name": string; "send_at"?: string | null; "subject"?: string; };
+export type PagedArticleSearchOut = { "count": number; "items": Array<ArticleSearchOut>; [key: string]: unknown; };
+export type PagedAudienceOut = { "count": number; "items": Array<AudienceOut>; [key: string]: unknown; };
+export type PagedCampaignOut = { "count": number; "items": Array<CampaignOut>; [key: string]: unknown; };
+export type PagedCompanySearchOut = { "count": number; "items": Array<CompanySearchOut>; [key: string]: unknown; };
+export type PagedContactSearchOut = { "count": number; "items": Array<ContactSearchOut>; [key: string]: unknown; };
 export type PagedConversationOut = { "count": number; "items": Array<ConversationOut>; [key: string]: unknown; };
+export type PagedEventOut = { "count": number; "items": Array<EventOut>; [key: string]: unknown; };
+export type PagedProductSearchOut = { "count": number; "items": Array<ProductSearchOut>; [key: string]: unknown; };
+export type PagedTaskOut = { "count": number; "items": Array<TaskOut>; [key: string]: unknown; };
 export type ProductOut = { "attributes": { [key: string]: unknown; }; "availability": string; "availability_date": string | null; "brand": string; "category": string; "condition": string; "currency": string; "description": string; "external_id": string; "group_key": string; "gtin": string; "id": string; "image_url": string | null; "images": Array<string>; "is_active": boolean; "mpn": string; "price"?: string | null; "sale_price": string | null; "sale_price_until": string | null; "sku": string | null; "stock_quantity": number | null; "title": string; "url": string; [key: string]: unknown; };
+export type ProductSearchOut = { "availability": string; "currency": string; "id": string; "image_url": string | null; "price": string | null; "sku": string | null; "title": string; "url": string; [key: string]: unknown; };
 export type ProductUpsertIn = { "attributes"?: { [key: string]: unknown; }; "availability"?: string; "availability_date"?: string | null; "brand"?: string; "category"?: string; "condition"?: string; "currency"?: string; "description"?: string; "group_key"?: string; "gtin"?: string; "image_url"?: string | null; "images"?: Array<string>; "is_active"?: boolean; "mpn"?: string; "price"?: number | string | null; "sale_price"?: number | string | null; "sale_price_until"?: string | null; "sku": string; "stock_quantity"?: number | null; "title"?: string | null; "url"?: string; };
-export type RecordConversationIn = { "category"?: string | null; "category_id"?: number | null; "contact": ContactRef; "external_reference"?: string; "idempotency_key"?: string | null; "match"?: "open" | "new"; "message"?: RecordedMessageIn | null; "status"?: "New" | "Open" | "Pending" | "On-Hold" | "Solved" | "Closed" | "Spam" | null; "subject"?: string; };
-export type RecordedConversationOut = { "conversation": ConversationOut; "created": boolean; "message_id": string | null; [key: string]: unknown; };
+export type ProfileTimelineOut = { "created_at": string; "detail": string | null; "title": string; "type": string; [key: string]: unknown; };
+export type RecordConversationIn = { "assignee"?: string | null; "category"?: string | null; "category_id"?: number | null; "contact": ContactRef; "external_reference"?: string; "idempotency_key"?: string | null; "internal_note"?: string | null; "match"?: "open" | "new"; "message"?: RecordedMessageIn | null; "priority"?: number | null; "status"?: "New" | "Open" | "Pending" | "On-Hold" | "Solved" | "Closed" | "Spam" | null; "subject"?: string; };
+export type RecordedConversationOut = { "conversation": ConversationOut; "created": boolean; "message_id": string | null; "note_id"?: string | null; [key: string]: unknown; };
 export type RecordedMessageIn = { "attachments"?: Array<AttachmentIn>; "body": string; "channel"?: "email" | "chat" | "sms"; "internal"?: boolean; };
-export type GetCompanyQuery = { "external_id"?: string; "domain"?: string; };
+export type TaskContact = { "email"?: string | null; "external_id"?: string | null; "phone"?: string | null; };
+export type TaskIn = { "assignee"?: string | null; "contact"?: TaskContact | null; "description"?: string; "due_at"?: string | null; "id"?: string | null; "status"?: "open" | "in_progress" | "done" | "cancelled" | "failed"; "title"?: string; };
+export type TaskOut = { "assignee": string | null; "completed_at": string | null; "description": string; "due_at": string | null; "id": string; "status": string; "title": string; [key: string]: unknown; };
+export type DeleteArticleQuery = { "external_id": string; };
+export type GetArticleQuery = { "external_id": string; "language"?: string; };
+export type SearchArticlesQuery = { "limit"?: number; "offset"?: number; "q": string; "language"?: string; };
+export type DeleteAudienceQuery = { "name": string; };
+export type GetAudienceQuery = { "name": string; };
+export type ListAudiencesQuery = { "limit"?: number; "offset"?: number; "type"?: "list" | "segment" | null; };
+export type GetCampaignQuery = { "name": string; };
+export type ListCampaignsQuery = { "limit"?: number; "offset"?: number; "status"?: "draft" | "scheduled" | "sending" | "paused" | "stopped" | "archived" | "completed" | null; };
+export type DeleteCompanyQuery = { "external_id"?: string; "domain"?: string; };
+export type GetCompanyQuery = { "external_id"?: string; "domain"?: string; "include"?: string | null; };
+export type SearchCompaniesQuery = { "limit"?: number; "offset"?: number; "q": string; };
 export type DeleteContactQuery = { "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; };
-export type GetContactQuery = { "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; };
+export type GetContactQuery = { "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; "include"?: string | null; };
+export type SearchContactsQuery = { "limit"?: number; "offset"?: number; "q"?: string | null; "company"?: string | null; "list"?: string | null; };
 export type RemoveContactFromListQuery = { "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; };
-export type ListConversationsQuery = { "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; "status"?: "New" | "Open" | "Pending" | "On-Hold" | "Solved" | "Closed" | "Spam" | null; "limit"?: number; "offset"?: number; };
+export type ListConversationsQuery = { "limit"?: number; "offset"?: number; "q"?: string | null; "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; "status"?: "New" | "Open" | "Pending" | "On-Hold" | "Solved" | "Closed" | "Spam" | null; "external_reference"?: string; };
+export type ListEventsQuery = { "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; "event_type"?: string; "since"?: string | null; "until"?: string | null; "limit"?: number; "offset"?: number; };
 export type DeleteProductQuery = { "sku": string; };
 export type GetProductQuery = { "sku": string; };
+export type SearchProductsQuery = { "limit"?: number; "offset"?: number; "q"?: string | null; "category"?: string | null; "availability"?: string | null; };
+export type DeleteTaskQuery = { "id": string; };
+export type GetTaskQuery = { "id": string; };
+export type ListTasksQuery = { "limit"?: number; "offset"?: number; "external_id"?: string | null; "email"?: string | null; "phone"?: string | null; "status"?: "open" | "in_progress" | "done" | "cancelled" | "failed" | null; };
 
 export function createResources(request: Request) {
   return {
+    articles: {
+      delete(query: DeleteArticleQuery, options?: RequestOptions): Promise<void> {
+        return request<void>("/api/v1/articles", "DELETE", { query, options, success: [204] });
+      },
+      get(query: GetArticleQuery, options?: RequestOptions): Promise<ArticleOut> {
+        return request<ArticleOut>("/api/v1/articles", "GET", { query, options, success: [200] });
+      },
+      search(query: SearchArticlesQuery, options?: RequestOptions): Promise<PagedArticleSearchOut> {
+        return request<PagedArticleSearchOut>("/api/v1/articles", "GET", { query, options, success: [200] });
+      },
+      upsert(body: ArticleIn, options?: RequestOptions): Promise<ArticleOut> {
+        return request<ArticleOut>("/api/v1/articles", "PUT", { body, options, success: [200, 201] });
+      },
+    },
+    audiences: {
+      delete(query: DeleteAudienceQuery, options?: RequestOptions): Promise<void> {
+        return request<void>("/api/v1/audiences", "DELETE", { query, options, success: [204] });
+      },
+      get(query: GetAudienceQuery, options?: RequestOptions): Promise<AudienceOut> {
+        return request<AudienceOut>("/api/v1/audiences", "GET", { query, options, success: [200] });
+      },
+      list(query?: ListAudiencesQuery, options?: RequestOptions): Promise<PagedAudienceOut> {
+        return request<PagedAudienceOut>("/api/v1/audiences", "GET", { query, options, success: [200] });
+      },
+      upsert(body: AudienceIn, options?: RequestOptions): Promise<AudienceOut> {
+        return request<AudienceOut>("/api/v1/audiences", "PUT", { body, options, success: [200, 201] });
+      },
+    },
+    campaigns: {
+      get(query: GetCampaignQuery, options?: RequestOptions): Promise<CampaignDetailOut> {
+        return request<CampaignDetailOut>("/api/v1/campaigns", "GET", { query, options, success: [200] });
+      },
+      list(query?: ListCampaignsQuery, options?: RequestOptions): Promise<PagedCampaignOut> {
+        return request<PagedCampaignOut>("/api/v1/campaigns", "GET", { query, options, success: [200] });
+      },
+      send(body: NewsletterSendIn, options?: RequestOptions): Promise<CampaignDetailOut> {
+        return request<CampaignDetailOut>("/api/v1/campaigns", "POST", { body, options, success: [200] });
+      },
+      upsert(body: NewsletterIn, options?: RequestOptions): Promise<CampaignDetailOut> {
+        return request<CampaignDetailOut>("/api/v1/campaigns", "PUT", { body, options, success: [200, 201] });
+      },
+    },
     companies: {
+      delete(query?: DeleteCompanyQuery, options?: RequestOptions): Promise<void> {
+        return request<void>("/api/v1/companies", "DELETE", { query, options, success: [204] });
+      },
       get(query?: GetCompanyQuery, options?: RequestOptions): Promise<CompanyOut> {
         return request<CompanyOut>("/api/v1/companies", "GET", { query, options, success: [200] });
+      },
+      search(query: SearchCompaniesQuery, options?: RequestOptions): Promise<PagedCompanySearchOut> {
+        return request<PagedCompanySearchOut>("/api/v1/companies", "GET", { query, options, success: [200] });
       },
       upsert(body: CompanyIn, options?: RequestOptions): Promise<CompanyOut> {
         return request<CompanyOut>("/api/v1/companies", "PUT", { body, options, success: [200, 201] });
@@ -55,6 +146,9 @@ export function createResources(request: Request) {
       },
       get(query?: GetContactQuery, options?: RequestOptions): Promise<ContactOut> {
         return request<ContactOut>("/api/v1/contacts", "GET", { query, options, success: [200] });
+      },
+      search(query?: SearchContactsQuery, options?: RequestOptions): Promise<PagedContactSearchOut> {
+        return request<PagedContactSearchOut>("/api/v1/contacts", "GET", { query, options, success: [200] });
       },
       upsert(body: ContactIn, options?: RequestOptions): Promise<ContactOut> {
         return request<ContactOut>("/api/v1/contacts", "PUT", { body, options, success: [200, 201] });
@@ -73,17 +167,23 @@ export function createResources(request: Request) {
       record(body: RecordConversationIn, options?: RequestOptions): Promise<RecordedConversationOut> {
         return request<RecordedConversationOut>("/api/v1/conversations", "POST", { body, options, success: [200] });
       },
-      get(conversation_id: string, options?: RequestOptions): Promise<ConversationDetailOut> {
+      update(body: ConversationUpdateIn, options?: RequestOptions): Promise<ConversationOut> {
+        return request<ConversationOut>("/api/v1/conversations", "PUT", { body, options, success: [200] });
+      },
+      get(conversation_id: string | number, options?: RequestOptions): Promise<ConversationDetailOut> {
         return request<ConversationDetailOut>("/api/v1/conversations/{conversation_id}", "GET", { path: { conversation_id }, options, success: [200] });
       },
-      reply(conversation_id: string, body: ConversationReplyIn, options?: RequestOptions): Promise<ConversationReplyOut> {
+      reply(conversation_id: string | number, body: ConversationReplyIn, options?: RequestOptions): Promise<ConversationReplyOut> {
         return request<ConversationReplyOut>("/api/v1/conversations/{conversation_id}/messages", "POST", { path: { conversation_id }, body, options, success: [200] });
       },
-      setStatus(conversation_id: string, body: ConversationStatusIn, options?: RequestOptions): Promise<ConversationOut> {
+      setStatus(conversation_id: string | number, body: ConversationStatusIn, options?: RequestOptions): Promise<ConversationOut> {
         return request<ConversationOut>("/api/v1/conversations/{conversation_id}/status", "POST", { path: { conversation_id }, body, options, success: [200] });
       },
     },
     events: {
+      list(query?: ListEventsQuery, options?: RequestOptions): Promise<PagedEventOut> {
+        return request<PagedEventOut>("/api/v1/events", "GET", { query, options, success: [200] });
+      },
       log(body: IngestEvent, options?: RequestOptions): Promise<void> {
         return request<void>("/api/v1/events", "POST", { body, options, success: [204] });
       },
@@ -103,8 +203,25 @@ export function createResources(request: Request) {
       get(query: GetProductQuery, options?: RequestOptions): Promise<ProductOut> {
         return request<ProductOut>("/api/v1/products", "GET", { query, options, success: [200] });
       },
+      search(query?: SearchProductsQuery, options?: RequestOptions): Promise<PagedProductSearchOut> {
+        return request<PagedProductSearchOut>("/api/v1/products", "GET", { query, options, success: [200] });
+      },
       upsert(body: ProductUpsertIn, options?: RequestOptions): Promise<ProductOut> {
         return request<ProductOut>("/api/v1/products", "PUT", { body, options, success: [200, 201] });
+      },
+    },
+    tasks: {
+      delete(query: DeleteTaskQuery, options?: RequestOptions): Promise<void> {
+        return request<void>("/api/v1/tasks", "DELETE", { query, options, success: [204] });
+      },
+      get(query: GetTaskQuery, options?: RequestOptions): Promise<TaskOut> {
+        return request<TaskOut>("/api/v1/tasks", "GET", { query, options, success: [200] });
+      },
+      list(query?: ListTasksQuery, options?: RequestOptions): Promise<PagedTaskOut> {
+        return request<PagedTaskOut>("/api/v1/tasks", "GET", { query, options, success: [200] });
+      },
+      upsert(body: TaskIn, options?: RequestOptions): Promise<TaskOut> {
+        return request<TaskOut>("/api/v1/tasks", "PUT", { body, options, success: [200, 201] });
       },
     },
   };

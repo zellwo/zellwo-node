@@ -1,7 +1,7 @@
 import { Zellwo, ZellwoHttpError } from "@zellwo/sdk";
 import type { CompanyIn, ProductUpsertIn, RequestOptions } from "@zellwo/sdk";
 
-const conversation = { id: "3924d3ab-1111-4000-ab12-000000000001" };
+const conversation = { id: "3924d3ab-1111-4000-ab12-000000000001", number: 3363 };
 const mockFetch: typeof fetch = async (input, init) => {
   const url = new URL(String(input));
   const body = init?.body == null ? null : JSON.parse(String(init.body));
@@ -11,7 +11,11 @@ const mockFetch: typeof fetch = async (input, init) => {
     if (body.idempotency_key === "order-93:invalid") return Response.json({ detail: "Invalid email", field: "contact.email" }, { status: 422 });
     return Response.json({ conversation_id: conversation.id, sent: true, reason: null }, { status: 201 });
   }
+  if (url.pathname.endsWith("/articles")) {
+    return Response.json({ ...body, available_languages: [body.language] }, { status: 201 });
+  }
   if (init?.method === "POST") return Response.json({ conversation, created: true });
+  if (init?.method === "PUT") return Response.json({ ...conversation, status: body.status });
   return Response.json({ items: [conversation], count: 1 });
 };
 
@@ -28,11 +32,25 @@ const sent = await client.messages.send({
 });
 console.log("Sent:", sent.sent);
 
-await client.conversations.record({
+const form = await client.conversations.record({
   contact,
-  idempotency_key: "order-93:note",
-  message: { body: "Customer requested a pickup reminder.", internal: true },
+  external_reference: "order-93",
+  idempotency_key: "form-981",
+  internal_note: "Customer chose Friday in My Orders.",
+  message: { body: "Please collect on Friday.", channel: "chat" },
 });
+console.log("Recorded:", form.conversation.number);
+
+await client.conversations.update({ conversation_id: form.conversation.number, status: "Pending" });
+
+const article = await client.articles.upsert({
+  external_id: "collection",
+  title: "Change a collection",
+  content: "Choose a new date in My Orders.",
+  language: "en",
+  published: false,
+});
+console.log("Draft languages:", article.available_languages.join(", "));
 
 const options: RequestOptions = { signal: AbortSignal.timeout(2_000) };
 const page = await client.conversations.list({ external_id: "shop-42", limit: 10, offset: 0 }, options);

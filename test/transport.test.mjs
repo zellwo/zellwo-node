@@ -2,6 +2,26 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { Zellwo, ZellwoConfigError, ZellwoResponseError } from "@zellwo/sdk";
 
+test("uses a display number directly without a lookup and refuses unsafe numbers", async () => {
+  const requests = [];
+  const client = new Zellwo({ workspace: "acme", token: "token", fetch: async (url, init) => {
+    requests.push([init.method, url.pathname, init.body && JSON.parse(init.body).conversation_id]);
+    return Response.json({});
+  } });
+  await client.conversations.get(3363);
+  await client.conversations.update({ conversation_id: 3363, status: "Open" });
+  await client.messages.send({ conversation_id: 3363, internal: true, body: "Checked" });
+  for (const id of [-1, 0, 0.1, NaN, Number.MAX_SAFE_INTEGER + 1]) {
+    await assert.rejects(client.conversations.get(id), RangeError);
+    await assert.rejects(client.messages.send({ conversation_id: id, body: "Hello" }), RangeError);
+  }
+  assert.deepEqual(requests, [
+    ["GET", "/api/v1/conversations/3363", undefined],
+    ["PUT", "/api/v1/conversations", 3363],
+    ["POST", "/api/v1/messages", 3363],
+  ]);
+});
+
 test("isolates concurrent clients and encodes a literal plus", async () => {
   const requests = [];
   const fetch = async (url, init) => {

@@ -10,6 +10,10 @@ type Resources = ReturnType<typeof createResources>;
 
 /** A server-side client bound to one Zellwo workspace. */
 export class Zellwo {
+  readonly audiences: Resources["audiences"];
+  readonly articles: Resources["articles"];
+  readonly tasks: Resources["tasks"];
+  readonly campaigns: Resources["campaigns"];
   readonly companies: Resources["companies"];
   readonly contacts: Resources["contacts"];
   readonly conversations: Resources["conversations"];
@@ -18,7 +22,11 @@ export class Zellwo {
   readonly products: Resources["products"];
 
   constructor(options: ZellwoOptions) {
-    const { companies, contacts, conversations, events, messages, products } = createResources(createRequest(options));
+    const { audiences, campaigns, companies, contacts, conversations, events, articles, messages, products, tasks } = createResources(createRequest(options));
+    this.audiences = audiences;
+    this.articles = articles;
+    this.tasks = tasks;
+    this.campaigns = campaigns;
     this.companies = companies;
     this.contacts = contacts;
     this.conversations = conversations;

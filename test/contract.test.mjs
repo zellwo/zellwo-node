@@ -28,9 +28,10 @@ function argumentsFor(fixture, operation) {
 const covered = new Set();
 for (const file of cases) {
   const fixture = read(`cases/${file}`);
-  covered.add(fixture.operationId);
+  const binding = fixture.binding ?? fixture.operationId;
+  covered.add(binding);
   test(file, async () => {
-    const [resource, method] = names[fixture.operationId].split(".");
+    const [resource, method] = names[binding].split(".");
     const requests = [];
     const client = new Zellwo({ workspace: "acme", token: "fixture-token", fetch: async (url, init) => {
       requests.push(new Request(url, init));
