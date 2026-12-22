@@ -99,3 +99,50 @@ test("invalid success payloads fail and oversized batches stay local", async () 
   await assert.rejects(client.events.logBatch(Array.from({ length: 101 }, () => ({ event: "pageview" }))), RangeError);
   assert.equal(calls, 1);
 });
+
+test("request accepts any success and any JSON", async () => {
+  const requests = [];
+  let reply;
+  const client = new Zellwo({ workspace: "acme", token: "token", fetch: async (url, init) => {
+    requests.push([init.method, url.href, init.headers.get("authorization"), init.body]);
+    return reply;
+  } });
+  for (const [response, expected] of [
+    [Response.json({ id: 1 }), { id: 1 }],
+    [Response.json([{ id: 1 }], { status: 202 }), [{ id: 1 }]],
+    [new Response(null, { status: 204 }), null],
+    [new Response("", { status: 200 }), null],
+  ]) {
+    reply = response;
+    const query = { q: "a+b", tag: ["x", "y"], open: true, skip: null };
+    assert.deepEqual(await client.request("GET", "/api/v1/contacts", { query }), expected);
+    assert.deepEqual(requests.pop(), ["GET", "https://acme.zellwo.com/api/v1/contacts?q=a%2Bb&tag=x&tag=y&open=true", "Bearer token", undefined]);
+  }
+  reply = new Response("oops");
+  await assert.rejects(client.request("GET", "/api/v1/contacts"), ZellwoResponseError);
+});
+
+test("request sends a write once, keeps the refusal and applies its own timeout", async () => {
+  const sent = [];
+  const refusing = new Zellwo({ workspace: "acme", token: "token", fetch: async (_url, init) => {
+    sent.push(init.body);
+    return Response.json({ detail: "Refused", field: "email" }, { status: 503 });
+  } });
+  await assert.rejects(refusing.request("POST", "/api/v1/contacts", { body: { id: 1 } }), { name: "ZellwoHttpError", status: 503, detail: "Refused", field: "email" });
+  assert.deepEqual(sent, ['{"id":1}']);
+  // The client allows 5 ms; the reply takes 40 ms, so only the longer per-call timeout lets it through.
+  const slow = new Zellwo({ workspace: "acme", token: "token", timeoutMs: 5, maxRetries: 0, fetch: (_url, { signal }) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(Response.json([])), 40);
+    signal.addEventListener("abort", () => { clearTimeout(timer); reject(signal.reason); }, { once: true });
+  }) });
+  await assert.rejects(slow.request("GET", "/api/v1/contacts"), { name: "ZellwoTransportError", kind: "timeout" });
+  assert.deepEqual(await slow.request("GET", "/api/v1/contacts", { timeoutMs: 5000 }), []);
+});
+
+test("request refuses a path outside the workspace API before sending", async () => {
+  const client = new Zellwo({ workspace: "acme", token: "token", fetch: async () => assert.fail("unexpected request") });
+  for (const path of ["https://other.example.com/api/x", "//other.example.com/api/x", "/other", "/api", "/api/../admin", "/api/v1/..", "/api/%2e%2E/admin", "/api/v1/.%2e%2fadmin", "/api/x%5c..%5cadmin", "/api/x\\..\\admin", "/api/x?a=1", "/api/x#a", "/api/x y", "/api/x%2", "/api/x\n"]) {
+    await assert.rejects(client.request("GET", path), TypeError, path);
+  }
+  await assert.rejects(client.request("GET", "/api/v1/contacts", { body: {} }), TypeError);
+});

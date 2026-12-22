@@ -11,7 +11,7 @@
 
 <p align="center">Manage contacts, conversations, articles and newsletters with the Zellwo Basic API.</p>
 <p align="center">
-  <a href="https://github.com/zellwo/zellwo-node/releases/tag/v0.2.0">v0.2.0</a> · Node.js 22+ · <a href="LICENSE">MIT</a>
+  <a href="https://github.com/zellwo/zellwo-node/releases/tag/v0.3.0">v0.3.0</a> · Node.js 22+ · <a href="LICENSE">MIT</a>
 </p>
 <p align="center">
   <a href="https://www.zellwo.com/docs/sdk/">SDK guide</a> ·
@@ -33,9 +33,9 @@
 
 ## Installation
 
-SDK 0.2.0 supports Zellwo Basic API 1.2.0 with 40 methods across 10 resources. Use a single request to save a signup, record a support form with a private note, publish an article or schedule a newsletter.
+SDK 0.3.0 supports Zellwo Basic API 1.3.0 with 40 methods across 10 resources. Use a single request to save a signup, record a support form with a private note, publish an article or schedule a newsletter.
 
-The SDK calls the Basic API only. Each method sends one workspace request. Zellwo applies the same permissions, consent and delivery rules as the workspace UI. The Advanced API provides the full set of workspace actions.
+The typed methods call the Basic API. Each method sends one workspace request. Zellwo applies the same permissions, consent and delivery rules as the workspace UI. For a call without a typed method see [Any other API path](#any-other-api-path).
 
 This ESM package targets Node.js 22+. It ships TypeScript declarations and uses Node's built-in fetch.
 
@@ -79,7 +79,7 @@ Use a workspace slug or an HTTPS origin such as `https://acme.zellwo.com`. Keep 
 | `campaigns` | `get`, `list`, `upsert`, `send` |
 | `audiences` | `get`, `list`, `upsert`, `delete` |
 
-## One-call workflows in 0.2.0
+## One-call workflows
 
 Record a customer message and a private note together. Only the incoming customer message can trigger automatic replies.
 
@@ -128,6 +128,16 @@ GET retries up to twice for transport interruptions, 429, 500, 502, 503 and 504.
 `ZellwoHttpError` exposes `status`, `detail` and optional `field`. Inspect the status for 409 conflicts, 422 validation failures and 429 limits. Check `sent` and `reason` on successful message results. `ZellwoTransportError.kind` distinguishes a network failure, timeout and cancellation. `ZellwoConfigError` identifies invalid client settings and `ZellwoResponseError` identifies invalid success bodies.
 
 The mock examples use no live credentials or network. Run `node examples/quickstart.mjs` after building. Run `node --experimental-strip-types examples/workflows.mts` on Node 22 to try company and product sync, a keyed send, a form with a private note, an article draft, pagination and HTTP error handling.
+
+## Any other API path
+
+`client.request` calls any API path the token may use, over the same connection, token and error types as the typed methods.
+
+```ts
+const page = await client.request("GET", "/api/v1/contacts", { query: { q: "alex", limit: 20 }, timeoutMs: 30_000 });
+```
+
+Paths and answers called this way are not covered by SDK versioning. See the [API reference](https://www.zellwo.com/docs/api/). The path starts with `/api/` and carries no host, query, fragment or `..` segment. Percent-encode its values. The answer is `unknown`: decoded JSON of any type, or null when it is empty. `timeoutMs` replaces the client's for this call. Only GET is ever retried.
 
 See the [Basic API reference](https://www.zellwo.com/docs/api/) for authentication and field definitions. This SDK is available under the [MIT license](LICENSE).
 

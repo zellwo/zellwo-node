@@ -1,9 +1,9 @@
 import { createResources } from "./generated.js";
-import { createRequest } from "./transport.js";
-import type { ZellwoOptions } from "./transport.js";
+import { createRequest, requireApiPath } from "./transport.js";
+import type { ApiRequestOptions, Request, ZellwoOptions } from "./transport.js";
 
 export type * from "./generated.js";
-export type { RequestOptions, ZellwoOptions } from "./transport.js";
+export type { ApiRequestOptions, RequestOptions, ZellwoOptions } from "./transport.js";
 export { ZellwoConfigError, ZellwoHttpError, ZellwoTransportError, ZellwoResponseError } from "./transport.js";
 
 type Resources = ReturnType<typeof createResources>;
@@ -21,8 +21,11 @@ export class Zellwo {
   readonly messages: Resources["messages"];
   readonly products: Resources["products"];
 
+  readonly #send: Request;
+
   constructor(options: ZellwoOptions) {
-    const { audiences, campaigns, companies, contacts, conversations, events, articles, messages, products, tasks } = createResources(createRequest(options));
+    this.#send = createRequest(options);
+    const { audiences, campaigns, companies, contacts, conversations, events, articles, messages, products, tasks } = createResources(this.#send);
     this.audiences = audiences;
     this.articles = articles;
     this.tasks = tasks;
@@ -33,5 +36,15 @@ export class Zellwo {
     this.events = events;
     this.messages = messages;
     this.products = products;
+  }
+
+  /**
+   * Call any API path the token may use and return its decoded JSON, or null for an empty answer.
+   * Paths and answers are not covered by SDK versioning.
+   */
+  async request(method: string, path: string, options: ApiRequestOptions = {}): Promise<unknown> {
+    const { query, body, timeoutMs, signal } = options;
+    if (method === "GET" && body !== undefined) throw new TypeError("A GET request takes no body");
+    return this.#send(requireApiPath(path), method, { query, body, timeoutMs, options: { signal } });
   }
 }
